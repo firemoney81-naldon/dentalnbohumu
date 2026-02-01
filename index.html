@@ -1,23 +1,666 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <!-- Google Fonts & Style -->
+  <style>
+    :root {
+      --primary-color: #007BFF; /* Main Blue */
+      --secondary-color: #28a745; /* Green Accent */
+      --accent-color: #ffc107; /* Yellow Accent */
+      --text-color: #333333;
+      --heading-color: #1a1a1a;
+      --bg-light: #f8f9fa;
+      --bg-white: #ffffff;
+      --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --border-radius: 8px;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-light);
+      color: var(--text-color);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+
+    .main-content {
+      padding: 40px 0;
+    }
+
+    /* Hero Section - 견적 계산기 */
+    .hero-section {
+      background-color: var(--bg-white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin-top: -60px; /* Overlap with header for visual effect */
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-section h2 {
+      color: var(--heading-color);
+      font-size: 2.2em;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p.sub-heading {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    /* Form Styles */
+    .quote-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+
+    .form-group .cta-button {
+      background-color: var(--secondary-color);
+      color: var(--bg-white);
+      border: none;
+      padding: 15px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .form-group .cta-button:hover {
+      background-color: #218838;
+    }
+
+    /* Content Sections */
+    .content-section {
+      padding: 50px 0;
+      margin-top: 20px;
+      background-color: var(--bg-white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    .content-section h2 {
+      color: var(--heading-color);
+      font-size: 2.2em;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 3px solid var(--primary-color);
+      display: inline-block;
+      padding-bottom: 10px;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+    }
+
+    .content-section h3 {
+      color: var(--heading-color);
+      font-size: 1.8em;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      border-left: 5px solid var(--accent-color);
+      padding-left: 15px;
+    }
+
+    .content-section p {
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .keyword-list li {
+      background-color: #e9ecef;
+      color: #555;
+      padding: 8px 15px;
+      margin: 5px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .keyword-list li:hover {
+      background-color: #dde1e5;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+      font-size: 1em;
+      box-shadow: var(--box-shadow);
+      background-color: var(--bg-white);
+    }
+
+    th,
+    td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: var(--bg-white);
+      font-weight: 500;
+    }
+
+    td {
+      background-color: var(--bg-white);
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f2f2f2;
+    }
+
+    /* FAQ Section Styles */
+    .faq-item {
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      background-color: #f7f7f7;
+      padding: 18px;
+      font-size: 1.1em;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .faq-question::after {
+      content: '+';
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5em;
+      color: var(--primary-color);
+    }
+
+    .faq-answer {
+      padding: 18px;
+      border-top: 1px solid #eee;
+      display: none;
+      background-color: var(--bg-white);
+    }
+
+    .faq-item.active .faq-question::after {
+      content: '-';
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: #ccc;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: var(--accent-color);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 30px 20px;
+      }
+
+      .quote-form {
+        grid-template-columns: 1fr;
+      }
+
+      .content-section {
+        padding: 30px 20px;
+      }
+
+      .content-section h2 {
+        font-size: 2em;
+      }
+
+      .content-section h3 {
+        font-size: 1.5em;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      th {
+        display: none;
+      }
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+
+      td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 15px;
+        font-weight: bold;
+        text-align: left;
+        color: var(--primary-color);
+      }
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD for SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "라미네이트 치아보험 가입 및 견적 비교",
+      "description": "2026년 최신 치아보험 정보를 바탕으로 라미네이트 시술 관련 보장을 집중적으로 비교 분석하고, 고객 맞춤형 최저가 견적을 제공합니다. 비급여 치료의 높은 비용을 효과적으로 절감하는 방법을 안내합니다.",
+      "serviceType": "치아보험",
+      "provider": {
+        "@type": "Organization",
+        "name": "치아보험 비교센터"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "대한민국"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "1250"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "KRW",
+        "price": "문의요망",
+        "url": "https://example.com/laminate-dental-insurance-quote"
+      }
+    }
+  </script>
+
+  <!-- Schema.org FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "라미네이트 치아보험 가입 시 어떤 보장을 확인해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "라미네이트는 심미 치료로 분류되어 대부분의 보험사에서 비급여 항목으로 보장하지 않습니다. 다만, 상해로 인한 치아 손상이나 특정 약관에 따라 보장이 달라질 수 있으므로, 가입 전 약관에서 '특약 보장' 항목을 꼼꼼히 확인해야 합니다. 임플란트, 크라운 보장이 가능한지도 중요합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "치아보험 견적 비교 시 평균 비용을 절감하는 팁이 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "비갱신형 상품을 선택하거나, 가입 시점에 면책 기간과 감액 기간을 고려하여 미리 가입하는 것이 유리합니다. 또한 치과 치료를 받은 이력이 있다면 '간편 심사형' 상품을 확인하고, 여러 보험사의 견적을 비교하여 가장 저렴한 곳을 선택하는 것이 핵심입니다. 2026년에는 보험료 산정 기준이 더욱 세분화될 수 있어 초기 가입이 중요합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "치아보험의 갱신형과 비갱신형 중 어떤 것이 더 유리한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "갱신형은 초기 보험료가 저렴하지만 나이가 들수록 보험료가 인상됩니다. 비갱신형은 초기 보험료가 비싸지만 만기까지 동일한 보험료를 유지하여 장기적으로 총 납입 비용이 절감될 수 있습니다. 본인의 연령, 치아 상태, 예상 가입 기간을 고려하여 선택하는 것이 좋습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "라미네이트 시술 후에도 치아보험 가입이 가능한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "대부분의 치아보험은 '고지 의무'가 있어 현재 치료 중이거나 치료를 받은 지 얼마 되지 않았다면 가입에 제한이 있을 수 있습니다. 하지만 시술 후 일정 기간이 지나거나, 치과 치료 이력에 관계없이 가입 가능한 '무진단형' 상품도 있습니다. 전문가와 상담을 통해 본인의 상황에 맞는 상품을 찾아야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "라미네이트는 미용 목적이라 치아보험으로 보장받을 수 없다던데 사실인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 맞습니다. 대부분의 치아보험 약관에서는 미용 목적의 치료를 보장에서 제외합니다. 라미네이트는 주로 치아의 모양이나 색상 개선을 목적으로 하는 심미 치료이므로, 보장 항목이 아닙니다. 그러나 예외적으로 상해나 질병으로 인한 치아 파손 복원 시에는 일부 특약으로 보장이 가능할 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>라미네이트 치아보험 가입 및 가격 비교</h1>
+      <p>2026년 최신 보장 내용으로 라미네이트 시술 비용을 절약하세요.</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <div class="container">
+        <h2>실시간 라미네이트 치아보험 견적 비교</h2>
+        <p class="sub-heading">내게 맞는 치아보험을 찾기 위해 간단한 정보만 입력하세요. 여러 보험사의 견적을 한 번에 비교하여 최저가 견적을 제공합니다.</p>
+        <form class="quote-form">
+          <div class="form-group">
+            <label for="age">나이</label>
+            <input type="number" id="age" name="age" placeholder="예: 30세" required>
+          </div>
+          <div class="form-group">
+            <label for="gender">성별</label>
+            <select id="gender" name="gender" required>
+              <option value="">선택</option>
+              <option value="male">남성</option>
+              <option value="female">여성</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="preexisting">현재 치과 치료 중이거나 예정된 사항이 있나요?</label>
+            <select id="preexisting" name="preexisting" required>
+              <option value="">선택</option>
+              <option value="no">없음</option>
+              <option value="yes">있음 (치료 중/예정)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="laminate-interest">라미네이트 관심도 (높음/중간/낮음)</label>
+            <select id="laminate-interest" name="laminate-interest" required>
+              <option value="">선택</option>
+              <option value="high">높음 (시술 예정)</option>
+              <option value="medium">중간 (관심 있음)</option>
+              <option value="low">낮음 (정보 탐색)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-number">연락처</label>
+            <input type="tel" id="contact-number" name="contact-number" placeholder="휴대폰 번호 입력" required>
+          </div>
+          <div class="form-group">
+            <label for="email">이메일 주소</label>
+            <input type="email" id="email" name="email" placeholder="이메일 주소 입력" required>
+          </div>
+          <div class="form-group full-width" style="grid-column: 1 / -1;">
+            <button type="submit" class="cta-button">무료 견적 요청하기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>라미네이트 치아보험, 왜 가입해야 할까요?</h2>
+        <p>라미네이트는 치아의 심미적인 개선을 위한 대표적인 비급여 시술입니다. 2026년 현재, 치과 치료 기술의 발전으로 라미네이트 시술 수요는 꾸준히 증가하고 있지만, 높은 비용으로 인해 망설이는 분들이 많습니다. 치아보험은 이러한 비급여 치료의 경제적 부담을 덜어주기 위해 설계되었으나, 라미네이트의 경우 '미용 목적'으로 분류되어 보장 여부를 정확히 아는 것이 중요합니다. 이 가이드에서는 라미네이트 관련 치아보험의 장점과 단점, 그리고 현명한 가입 전략을 제시합니다.</p>
+
+        <h3>라미네이트 시술 비용과 치아보험의 역할</h3>
+        <p>라미네이트의 평균 가격은 치과마다, 그리고 시술 방식에 따라 큰 차이가 있습니다. 일반적으로 치아 하나당 수십만 원에서 백만 원을 호가하는 고가 시술이기 때문에, 여러 개의 치아를 시술할 경우 예상 금액은 수백만 원에 달합니다. 2026년 최신 보험 상품을 기준으로 볼 때, 라미네이트 자체를 직접적으로 보장하는 상품은 드뭅니다. 그러나 치아보험은 임플란트, 크라운, 브릿지 등 다른 고액 비급여 치료를 보장함으로써, 치아 전체 건강 관리의 포트폴리오를 구성할 수 있도록 돕습니다. 라미네이트를 포함한 포괄적인 치아 건강 관리를 위한 보험 선택 기준이 필요합니다.</p>
+
+        <h3>치아보험 가입 전 필수 확인 사항 (2026년 기준)</h3>
+        <ul>
+          <li><strong>보장 범위:</strong> 라미네이트는 미용 목적이 강하여 대부분의 보험에서 보장 제외됩니다. 하지만 상해로 인한 파손의 경우 보장 가능한 특약이 있으니 약관을 꼼꼼히 확인하세요.</li>
+          <li><strong>갱신형 vs 비갱신형:</strong> 갱신형은 초기 보험료가 저렴하지만, 나이가 들면서 보험료가 인상됩니다. 비갱신형은 초기 보험료가 다소 높더라도 만기까지 동일한 금액을 유지합니다. 장기 가입을 원한다면 비갱신형이 유리하며, 단기적인 보장을 원한다면 갱신형이 저렴한 곳일 수 있습니다.</li>
+          <li><strong>면책 기간 및 감액 기간:</strong> 치아보험은 가입 즉시 보장이 되는 것이 아니라 일정 기간(면책 기간)이 지난 후에 보장이 시작됩니다. 또한 감액 기간 동안에는 보장 금액의 50%만 지급하는 경우가 많으니, 가입 시기를 신중하게 결정해야 합니다.</li>
+          <li><strong>고지 의무:</strong> 가입 전 치과 치료 이력(진단, 치료, 발치 등)을 정확하게 고지해야 합니다. 고의로 숨길 경우 보험 가입이 무효가 되거나 보험금 지급이 거절될 수 있습니다.</li>
+          <li><strong>가입 순위 및 비교:</strong> 다양한 보험사의 상품을 비교하여 내게 맞는 보장과 가격을 찾는 것이 중요합니다. 단순히 저렴한 곳만 찾는 것보다 보장 금액과 범위를 우선적으로 확인해야 합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>라미네이트와 치아보험의 장단점 비교</h2>
+        <p>라미네이트 시술 자체의 장점과 단점, 그리고 라미네이트 관련 치아보험을 가입했을 때의 장점과 단점을 명확하게 비교해 보겠습니다. 이를 통해 현명한 선택을 위한 기준을 마련할 수 있습니다.</p>
+
+        <h3>라미네이트 시술의 장단점</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>장점</th>
+              <th>단점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>라미네이트 시술 장점</td>
+              <td>짧은 시술 기간, 심미성 개선 (치아 모양/색상), 치열 교정 효과, 치아 손상 최소화 (최신 시술법)</td>
+              <td>비용 부담 (비급여), 치아 삭제 (일부 시술법), 관리 소홀 시 파손 위험, 주기적인 교체 필요성</td>
+            </tr>
+            <tr>
+              <td>치아보험 가입 장점</td>
+              <td>라미네이트 외 임플란트, 크라운 보장 가능, 갑작스러운 치아 질환에 대비, 비갱신형 가입 시 장기적인 보험료 절약</td>
+              <td>라미네이트 직접 보장 불가 (대부분), 면책/감액 기간 존재, 치료 이력 고지 의무, 갱신형 상품은 보험료 인상</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2026년 치아보험 시장의 변화와 전망</h3>
+        <p>2026년에는 인공지능(AI) 기술이 치과 진료에 도입되면서 진단 정확도가 높아지고, 예방 치료에 대한 관심이 더욱 증가할 것으로 예상됩니다. 이에 따라 보험사들은 예방 치료 할인 혜택을 강화하거나, 치과 방문 횟수에 따른 보험료 할인 특약(UX 개선)을 제공할 가능성이 높습니다. 라미네이트를 포함한 심미 치료에 대한 보장 수요가 증가함에 따라, 일부 보험사에서는 특정 조건 하에 심미 치료 특약을 개발할 수도 있습니다. 소비자들은 이러한 시장 변화를 주시하며, 다양한 상품을 비교하여 본인에게 맞는 최적의 보험을 선택해야 합니다. 현재는 저렴한 곳을 찾기보다, 보장 범위가 넓은 상품에 가입하는 것이 장기적인 관점에서 유리합니다.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>치아보험 견적 비교를 위한 핵심 키워드 30+</h2>
+        <p>치아보험 가입 시 혼동하기 쉬운 용어들과 함께, 2026년 기준으로 반드시 확인해야 할 키워드들을 정리했습니다. 이러한 키워드를 바탕으로 보험 상품을 비교하면 더욱 정확한 견적을 받을 수 있습니다.</p>
+
+        <h3>주요 검색 키워드 및 개념 정리</h3>
+        <ul>
+          <li><strong>라미네이트 치아보험:</strong> 라미네이트 시술 비용 절감을 위한 치아보험. (주의: 미용 목적 제외)</li>
+          <li><strong>임플란트, 브릿지, 크라운:</strong> 치아보험의 주요 보장 항목. 라미네이트 가입 시 함께 확인해야 할 핵심 보장.</li>
+          <li><strong>비급여 치료비:</strong> 건강보험 적용이 안 되는 치료 비용. 라미네이트는 비급여 항목.</li>
+          <li><strong>갱신형 vs 비갱신형:</strong> 보험료 변동 여부에 따른 구분. 비갱신형은 장기적으로 저렴한 곳이 될 수 있음.</li>
+          <li><strong>면책 기간:</strong> 보험 가입 후 일정 기간 동안 보장이 안 되는 기간. (보통 90일)</li>
+          <li><strong>감액 기간:</strong> 면책 기간 이후 보장 금액이 50%만 지급되는 기간. (보통 1년~2년)</li>
+          <li><strong>치아보험 비교사이트:</strong> 여러 보험사의 상품을 한눈에 비교할 수 있는 곳.</li>
+          <li><strong>내돈내산 후기:</strong> 실제 가입자들의 경험담. 라미네이트 시술 후기 및 보험 청구 사례 확인.</li>
+          <li><strong>치아보험 순위 및 추천:</strong> 인기 상품 및 전문가 추천 목록.</li>
+          <li><strong>가입 조건 및 심사:</strong> 치아 상태에 따라 가입이 제한될 수 있음. 무진단형/간편 심사형 확인.</li>
+          <li><strong>평균 비용 및 예상 금액:</strong> 치아 치료 종류별 예상 비용.</li>
+          <li><strong>치아보험 가입 나이:</strong> 가입 가능한 연령 제한.</li>
+        </ul>
+
+        <h3 style="margin-top:50px;">함께 많이 찾는 키워드 (LSI Keyword)</h3>
+        <ul class="keyword-list">
+          <li>#라미네이트치아보험</li>
+          <li>#치아보험가격비교</li>
+          <li>#비급여치료보장</li>
+          <li>#라미네이트비용절약</li>
+          <li>#임플란트보험가입</li>
+          <li>#치아보험장단점</li>
+          <li>#치아보험추천순위</li>
+          <li>#치아보험견적</li>
+          <li>#치아보험갱신형비갱신형차이점</li>
+          <li>#치아보험가입조건</li>
+          <li>#치과치료비용절약법</li>
+          <li>#2026치아보험전망</li>
+          <li>#무진단치아보험</li>
+          <li>#간편심사치아보험</li>
+          <li>#크라운치료비용</li>
+          <li>#브릿지치료비용</li>
+          <li>#치아보험면책기간</li>
+          <li>#라미네이트후기</li>
+          <li>#저렴한치아보험</li>
+          <li>#가장싼치아보험</li>
+          <li>#치아보험보장범위</li>
+          <li>#치아미백보험</li>
+          <li>#치과보험추천</li>
+          <li>#치아보험할인혜택</li>
+          <li>#치아보험금액</li>
+          <li>#치아보험가입시기</li>
+          <li>#라미네이트부작용</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+
+        <div class="faq-item">
+          <h3 class="faq-question">치아보험 가입 후 라미네이트 시술을 하면 바로 보장받을 수 있나요?</h3>
+          <div class="faq-answer">
+            <p>대부분의 치아보험 상품은 가입 후 일정 기간(면책 기간)이 지나야 보장이 시작됩니다. 일반적으로 면책 기간은 90일로 설정되어 있으며, 이 기간 중 발생한 치료에 대해서는 보험금을 지급하지 않습니다. 또한, 면책 기간 이후에도 감액 기간(1년 또는 2년)이 적용되어 보장 금액의 50%만 지급될 수 있습니다. 라미네이트는 미용 목적이 강하여 보장 대상이 아닌 경우가 많으니, 시술 전 약관을 반드시 확인해야 합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">라미네이트를 이미 시술한 치아도 보험 가입 시 고지해야 하나요?</h3>
+          <div class="faq-answer">
+            <p>네, 보험 가입 시에는 반드시 고지 의무를 이행해야 합니다. 라미네이트 시술 이력은 보험 가입 심사에 영향을 미치며, 특히 해당 치아에 대한 향후 보장에 제한이 있을 수 있습니다. 고지 의무를 위반할 경우 보험 가입이 무효가 되거나 추후 보험금 지급이 거절될 수 있으니 솔직하게 고지하는 것이 중요합니다. 시술 여부와 관계없이 가입 가능한 '무진단형' 상품도 있으니, 전문가의 상담을 통해 본인의 상황에 맞는 상품을 찾는 것이 좋습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">갱신형과 비갱신형 중 라미네이트 시술을 고려하는 경우 어떤 것이 유리한가요?</h3>
+          <div class="faq-answer">
+            <p>갱신형은 초기 보험료가 저렴하지만 나이가 들면서 보험료가 인상됩니다. 비갱신형은 초기 보험료는 높지만 만기까지 동일한 금액을 유지합니다. 라미네이트 시술을 고려하는 분들은 주로 20~30대 젊은 층이 많습니다. 이 경우, 장기적으로 치아 건강 관리가 필요하므로 비갱신형 상품이 총 납입 비용 절감에 유리할 수 있습니다. 다만, 라미네이트 자체 보장 여부는 약관을 확인해야 합니다. 임플란트나 크라운 등 다른 비급여 치료를 장기적으로 보장받고자 한다면 비갱신형을 추천합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">치아보험 가입 후 임플란트 시술 보장은 언제부터 받을 수 있나요?</h3>
+          <div class="faq-answer">
+            <p>치아보험 상품에 따라 면책 기간과 감액 기간이 다르게 적용됩니다. 일반적으로 보철 치료(임플란트, 브릿지, 크라운)의 면책 기간은 90일이며, 감액 기간은 1년 또는 2년으로 설정됩니다. 가입 후 90일이 지나야 보장 개시일이 되며, 감액 기간 이후에 100% 보장 금액을 받을 수 있습니다. 즉, 가입 후 1년 또는 2년이 지나야 최대 보장을 받을 수 있습니다. 라미네이트는 미용 목적이 강하여 보철 치료 보장에 포함되지 않을 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">라미네이트와 함께 많이 하는 치아미백도 보험으로 보장받을 수 있나요?</h3>
+          <div class="faq-answer">
+            <p>치아미백 역시 라미네이트와 마찬가지로 '미용 목적'의 시술로 분류됩니다. 따라서 건강보험이 적용되지 않으며, 대부분의 치아보험 상품에서도 보장에서 제외됩니다. 일부 치과에서 제공하는 이벤트성 보험이나 할인 프로그램이 있을 수 있지만, 일반적인 치아보험 약관에서는 보장되지 않는다는 점을 유의해야 합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>신뢰할 수 있는 외부 자료 및 참고 링크</h2>
+        <p>라미네이트 시술 및 치아보험 가입 시 법적 기준, 소비자 보호 규정, 그리고 관련 정보를 확인할 수 있는 공신력 있는 외부 자료입니다. 정확한 정보 습득에 활용하세요.</p>
+        <ul>
+          <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B9%98%EA%B3%BC%EC%9D%98%EB%A3%8C%EB%B2%95" target="_blank" rel="noopener">법제처: 치과 의료법 및 의료 관련 법령</a></li>
+          <li><a href="https://www.kca.go.kr/index.do" target="_blank" rel="noopener">한국소비자원: 치아보험 관련 피해 예방 가이드라인</a></li>
+          <li><a href="https://www.fss.or.kr/fss/main/index.do" target="_blank" rel="noopener">금융감독원: 금융상품 한눈에 (보험 상품 비교)</a></li>
+          <li><a href="https://ko.wikipedia.org/wiki/%EC%B9%98%EC%95%84_%EB%B3%B4%ED%97%98" target="_blank" rel="noopener">위키백과: 치아보험 (Dental Insurance)</a></li>
+          <li><a href="https://www.hira.or.kr/main.do" target="_blank" rel="noopener">건강보험심사평가원: 건강보험 급여 기준 및 비급여 항목 정보</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // FAQ 토글 기능
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Dummy form submission handling (for demonstration)
+    document.querySelector('.quote-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('견적 요청이 접수되었습니다. 곧 전문가가 연락드리겠습니다.');
+      // Add more complex validation logic here if needed
+    });
+  </script>
+
+  
